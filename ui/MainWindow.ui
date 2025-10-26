@@ -1,0 +1,618 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Production Line Simulator</string>
+  </property>
+  <property name="windowIcon">
+   <iconset>
+    <normaloff>:/icons/factory.png</normaloff>:/icons/factory.png</iconset>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="centralLayout">
+    <item>
+     <widget class="QSplitter" name="mainSplitter">
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+      <widget class="QWidget" name="leftPanel">
+       <property name="minimumSize">
+        <size>
+         <width>300</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>350</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="leftLayout">
+        <item>
+         <widget class="QGroupBox" name="controlGroupBox">
+          <property name="title">
+           <string>Production Control</string>
+          </property>
+          <layout class="QGridLayout" name="controlLayout">
+           <item row="0" column="0">
+            <widget class="QPushButton" name="startButton">
+             <property name="text">
+              <string>Start</string>
+             </property>
+             <property name="icon">
+              <iconset>
+               <normaloff>:/icons/play.png</normaloff>:/icons/play.png</iconset>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QPushButton" name="stopButton">
+             <property name="text">
+              <string>Stop</string>
+             </property>
+             <property name="icon">
+              <iconset>
+               <normaloff>:/icons/stop.png</normaloff>:/icons/stop.png</iconset>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QPushButton" name="pauseButton">
+             <property name="text">
+              <string>Pause</string>
+             </property>
+             <property name="icon">
+              <iconset>
+               <normaloff>:/icons/pause.png</normaloff>:/icons/pause.png</iconset>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QPushButton" name="resumeButton">
+             <property name="text">
+              <string>Resume</string>
+             </property>
+             <property name="icon">
+              <iconset>
+               <normaloff>:/icons/resume.png</normaloff>:/icons/resume.png</iconset>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0" colspan="2">
+            <widget class="QPushButton" name="emergencyButton">
+             <property name="text">
+              <string>EMERGENCY STOP</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton { background-color: red; color: white; font-weight: bold; }</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0" colspan="2">
+            <widget class="QLabel" name="stateLabel">
+             <property name="text">
+              <string>State: Stopped</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="configGroupBox">
+          <property name="title">
+           <string>Configuration</string>
+          </property>
+          <layout class="QFormLayout" name="configLayout">
+           <item row="0" column="0">
+            <widget class="QLabel" name="productionRateLabel">
+             <property name="text">
+              <string>Production Rate (prod/min):</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QSpinBox" name="productionRateSpinBox">
+             <property name="minimum">
+              <number>1</number>
+             </property>
+             <property name="maximum">
+              <number>100</number>
+             </property>
+             <property name="value">
+              <number>10</number>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="bufferSizeLabel">
+             <property name="text">
+              <string>Buffer Size:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QSpinBox" name="bufferSizeSpinBox">
+             <property name="minimum">
+              <number>5</number>
+             </property>
+             <property name="maximum">
+              <number>100</number>
+             </property>
+             <property name="value">
+              <number>10</number>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0" colspan="2">
+            <widget class="QPushButton" name="configureStationButton">
+             <property name="text">
+              <string>Configure Stations</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="productGroupBox">
+          <property name="title">
+           <string>Product Management</string>
+          </property>
+          <layout class="QVBoxLayout" name="productLayout">
+           <item>
+            <widget class="QComboBox" name="productTypeCombo">
+             <item>
+              <property name="text">
+               <string>Refrigerator</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Washing Machine</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Dishwasher</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Microwave</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Air Conditioner</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="singleProductLayout">
+             <item>
+              <widget class="QPushButton" name="addProductButton">
+               <property name="text">
+                <string>Add Product</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="multipleProductLayout">
+             <item>
+              <widget class="QSpinBox" name="productCountSpinBox">
+               <property name="minimum">
+                <number>1</number>
+               </property>
+               <property name="maximum">
+                <number>100</number>
+               </property>
+               <property name="value">
+                <number>5</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="addMultipleButton">
+               <property name="text">
+                <string>Add Multiple</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QPushButton" name="autoGenerationButton">
+             <property name="text">
+              <string>Enable Auto Generation</string>
+             </property>
+             <property name="checkable">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="leftSpacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QTabWidget" name="mainTabWidget">
+       <property name="currentIndex">
+        <number>0</number>
+       </property>
+       <widget class="QWidget" name="stationTab">
+        <attribute name="title">
+         <string>Production Line</string>
+        </attribute>
+        <layout class="QVBoxLayout" name="stationTabLayout">
+         <item>
+          <widget class="QScrollArea" name="stationScrollArea">
+           <property name="widgetResizable">
+            <bool>true</bool>
+           </property>
+           <widget class="QWidget" name="stationScrollAreaWidgetContents">
+            <property name="geometry">
+             <rect>
+              <x>0</x>
+              <y>0</y>
+              <width>69</width>
+              <height>69</height>
+             </rect>
+            </property>
+           </widget>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="statisticsTab">
+        <attribute name="title">
+         <string>Statistics</string>
+        </attribute>
+        <layout class="QVBoxLayout" name="statisticsTabLayout">
+         <item>
+          <widget class="QGroupBox" name="overallStatsGroup">
+           <property name="title">
+            <string>Overall Statistics</string>
+           </property>
+           <layout class="QGridLayout" name="overallStatsLayout">
+            <item row="0" column="0">
+             <widget class="QLabel" name="totalProducedLabel">
+              <property name="text">
+               <string>Total Produced: 0</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QLabel" name="totalDefectiveLabel">
+              <property name="text">
+               <string>Total Defective: 0</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="throughputLabel">
+              <property name="text">
+               <string>Throughput: 0.00 prod/min</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QLabel" name="uptimeLabel">
+              <property name="text">
+               <string>Uptime: 00:00:00</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTableWidget" name="stationStatsTable">
+           <property name="alternatingRowColors">
+            <bool>true</bool>
+           </property>
+           <property name="selectionBehavior">
+            <enum>QAbstractItemView::SelectRows</enum>
+           </property>
+           <property name="sortingEnabled">
+            <bool>true</bool>
+           </property>
+           <column>
+            <property name="text">
+             <string>Station</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>State</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Processed</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Defects</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Throughput</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Defect Rate</string>
+            </property>
+           </column>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="logsTab">
+        <attribute name="title">
+         <string>Logs</string>
+        </attribute>
+        <layout class="QVBoxLayout" name="logsTabLayout">
+         <item>
+          <widget class="QTextEdit" name="logTextEdit">
+           <property name="readOnly">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="threadsTab">
+        <attribute name="title">
+         <string>Threads</string>
+        </attribute>
+        <layout class="QVBoxLayout" name="threadsTabLayout">
+         <item>
+          <widget class="QLabel" name="threadCountLabel">
+           <property name="text">
+            <string>Active Threads: 0</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QListWidget" name="threadListWidget"/>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1200</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>File</string>
+    </property>
+    <addaction name="actionSave_Configuration"/>
+    <addaction name="actionLoad_Configuration"/>
+    <addaction name="separator"/>
+    <addaction name="actionExport_Data"/>
+    <addaction name="separator"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuProduction">
+    <property name="title">
+     <string>Production</string>
+    </property>
+    <addaction name="actionStart_Production"/>
+    <addaction name="actionStop_Production"/>
+    <addaction name="actionPause_Production"/>
+    <addaction name="actionResume_Production"/>
+    <addaction name="separator"/>
+    <addaction name="actionEmergency_Stop"/>
+   </widget>
+   <widget class="QMenu" name="menuView">
+    <property name="title">
+     <string>View</string>
+    </property>
+    <addaction name="actionShow_Station_Details"/>
+    <addaction name="actionShow_Buffer_Details"/>
+    <addaction name="actionShow_Statistics"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>Help</string>
+    </property>
+    <addaction name="actionAbout"/>
+    <addaction name="actionAbout_Qt"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuProduction"/>
+   <addaction name="menuView"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <widget class="QToolBar" name="toolBar">
+   <property name="windowTitle">
+    <string>toolBar</string>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="actionStart_Production"/>
+   <addaction name="actionStop_Production"/>
+   <addaction name="actionPause_Production"/>
+   <addaction name="actionResume_Production"/>
+   <addaction name="separator"/>
+   <addaction name="actionEmergency_Stop"/>
+  </widget>
+  <action name="actionSave_Configuration">
+   <property name="text">
+    <string>Save Configuration</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+S</string>
+   </property>
+  </action>
+  <action name="actionLoad_Configuration">
+   <property name="text">
+    <string>Load Configuration</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+O</string>
+   </property>
+  </action>
+  <action name="actionExport_Data">
+   <property name="text">
+    <string>Export Data</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="text">
+    <string>Exit</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Q</string>
+   </property>
+  </action>
+  <action name="actionStart_Production">
+   <property name="text">
+    <string>Start</string>
+   </property>
+   <property name="toolTip">
+    <string>Start Production</string>
+   </property>
+   <property name="shortcut">
+    <string>F5</string>
+   </property>
+  </action>
+  <action name="actionStop_Production">
+   <property name="text">
+    <string>Stop</string>
+   </property>
+   <property name="toolTip">
+    <string>Stop Production</string>
+   </property>
+   <property name="shortcut">
+    <string>F6</string>
+   </property>
+  </action>
+  <action name="actionPause_Production">
+   <property name="text">
+    <string>Pause</string>
+   </property>
+   <property name="toolTip">
+    <string>Pause Production</string>
+   </property>
+   <property name="shortcut">
+    <string>F7</string>
+   </property>
+  </action>
+  <action name="actionResume_Production">
+   <property name="text">
+    <string>Resume</string>
+   </property>
+   <property name="toolTip">
+    <string>Resume Production</string>
+   </property>
+   <property name="shortcut">
+    <string>F8</string>
+   </property>
+  </action>
+  <action name="actionEmergency_Stop">
+   <property name="text">
+    <string>Emergency Stop</string>
+   </property>
+   <property name="toolTip">
+    <string>Emergency Stop</string>
+   </property>
+   <property name="shortcut">
+    <string>F12</string>
+   </property>
+  </action>
+  <action name="actionShow_Station_Details">
+   <property name="text">
+    <string>Show Station Details</string>
+   </property>
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
+  </action>
+  <action name="actionShow_Buffer_Details">
+   <property name="text">
+    <string>Show Buffer Details</string>
+   </property>
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
+  </action>
+  <action name="actionShow_Statistics">
+   <property name="text">
+    <string>Show Statistics</string>
+   </property>
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>About</string>
+   </property>
+  </action>
+  <action name="actionAbout_Qt">
+   <property name="text">
+    <string>About Qt</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
